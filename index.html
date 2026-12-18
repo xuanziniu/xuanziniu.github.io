@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zixuan Liu</title>
+<meta name="description" content="Zixuan Liu (刘子旋) is a Research Associate at Nanyang Technological University working on uncrewed aerial–aquatic vehicles: modeling and adaptive control at the air–water interface.">
+<meta name="author" content="Zixuan Liu">
+<meta name="theme-color" content="#f8f4ec">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zixuan Liu">
+<meta property="og:description" content="Research Associate at NTU working on uncrewed aerial–aquatic vehicles.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121f26; --ink-body:#33454f; --ink-soft:#4a5c66;
+  --sky-1:#f8f4ec; --sky-2:#e8eff1; --sky-3:#cfe3ea;
+  --sea-1:#0f5f7d; --sea-2:#0a4263; --sea-3:#072f4b; --sea-4:#051f33;
+  --foam:#eef7f9; --foam-soft:rgba(238,247,249,.76); --line:rgba(238,247,249,.18);
+  --aqua:#a5deec; --coral:#ff6a3d;
+  --serif:"Fraunces","Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+  --sans:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --gutter:clamp(20px,5vw,48px);
+  --photo:clamp(250px,34vw,380px); /* portrait diameter */
+  --craft:118px;                   /* vehicle width */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:16.5px;line-height:1.7;color:var(--ink);background:var(--sea-4);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 var(--gutter)}
+.skip{position:absolute;left:-999px;top:12px;z-index:99;background:#fff;color:#000;padding:8px 14px;border-radius:8px}
+.skip:focus{left:16px}
+
+/* ── navigation ── */
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;color:var(--ink);transition:color .4s}
+.nav::before{content:"";position:absolute;inset:0 0 -12px 0;z-index:-1;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-mask:linear-gradient(#000 50%,transparent);mask:linear-gradient(#000 50%,transparent)}
+.nav.under{color:var(--foam)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.brand{font-family:var(--serif);font-style:italic;font-size:21px}
+.nav ul{display:flex;gap:clamp(18px,3vw,34px);list-style:none;font-size:15px}
+.nav li a{opacity:.75;transition:opacity .2s}
+.nav li a:hover{opacity:1}
+
+/* ── page one · above the surface ── */
+.sky{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:104px 0 176px;background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 55%,var(--sky-3) 100%);overflow:hidden}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) var(--photo);gap:clamp(36px,6vw,80px);align-items:center}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(48px,7vw,88px);line-height:1;letter-spacing:-.03em}
+h1 em{color:var(--sea-1)}
+.role{font-size:clamp(15px,1.72vw,18.5px);color:var(--ink-soft);margin-top:16px}
+.nb{white-space:nowrap}
+.bio{margin-top:26px;max-width:41em;color:var(--ink-body)}
+.bio p+p{margin-top:14px}
+.bio strong{font-weight:600;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;font-size:16px;font-weight:500}
+.links a{padding-bottom:2px;border-bottom:1.5px solid var(--coral);transition:color .2s}
+.links a:hover{color:var(--coral)}
+.photo{display:block;width:var(--photo);max-width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--sky-3);box-shadow:0 0 0 7px rgba(255,255,255,.78),0 30px 56px -28px rgba(15,60,80,.5)}
+
+.surface{position:absolute;left:0;right:0;bottom:-1px;height:84px}
+.wave{position:absolute;left:0;right:0;bottom:0;background-repeat:repeat-x;background-position:0 bottom}
+.w1{height:84px;background-size:520px 84px;opacity:.5;animation:d1 18s linear infinite;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 60' preserveAspectRatio='none'><path d='M0 30 Q 90 4 180 30 T 360 30 V60 H0Z' fill='%237fb6c9'/></svg>")}
+.w2{height:68px;background-size:420px 68px;opacity:.75;animation:d2 13s linear infinite reverse;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 60' preserveAspectRatio='none'><path d='M0 30 Q 90 6 180 30 T 360 30 V60 H0Z' fill='%233888a6'/></svg>")}
+.w3{height:52px;background-size:360px 52px;animation:d3 9s linear infinite;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 60' preserveAspectRatio='none'><path d='M0 30 Q 90 8 180 30 T 360 30 V60 H0Z' fill='%230f5f7d'/></svg>")}
+@keyframes d1{to{background-position-x:-520px}}
+@keyframes d2{to{background-position-x:-420px}}
+@keyframes d3{to{background-position-x:-360px}}
+
+/* ── the vehicle: hovers above the surface, then sinks just below it as the page scrolls ──
+   .dock is a zero-height line at the bottom edge of the sky; the mean water level is ~34px above it. */
+.dock{position:relative;z-index:5;height:0;pointer-events:none}
+.craft{position:absolute;right:calc((100vw - min(1180px,100vw))/2 + var(--gutter) + (var(--photo) - var(--craft))/2);bottom:78px;width:var(--craft);aspect-ratio:240/104;transform:translateY(var(--dive,0px)) rotate(var(--tilt,0deg));will-change:transform}
+.tone{position:absolute;inset:0}
+.tone.dry{color:var(--ink);clip-path:inset(-20px -10px var(--sub,0px) -10px)}
+.tone.wet{color:var(--foam);clip-path:inset(calc(100% - var(--sub,0px)) -10px -20px -10px)}
+.tone svg{display:block;width:100%;animation:bob 6s ease-in-out infinite}
+.tone .rotor{animation:spin .16s linear infinite alternate;transform-origin:center;transform-box:fill-box}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:scaleX(.55);opacity:.5}}
+
+/* ── page two · below the surface ── */
+.sea{color:var(--foam);min-height:100vh;display:flex;flex-direction:column;padding-top:clamp(104px,10vw,124px);background:linear-gradient(180deg,var(--sea-1) 0%,var(--sea-2) 24%,var(--sea-3) 62%,var(--sea-4) 100%)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:clamp(32px,4vw,60px);align-items:start}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-.015em}
+.note{margin-top:8px;font-size:14.5px;color:var(--foam-soft)}
+
+.pubs{list-style:none;margin-top:14px}
+.pubs li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+.pubs li:first-child{border-top:0}
+.thumb{display:block;align-self:start;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.thumb:hover{border-color:var(--aqua);transform:translateY(-2px)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover} /* every thumbnail fills the same 4:3 frame */
+.pubs h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.32}
+.pubs h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.au{margin-top:8px;font-size:15.5px;color:var(--foam-soft)}
+.au b{color:var(--foam);font-weight:600}
+.ve{font-size:15.5px;color:var(--foam-soft)}
+.acts{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-size:15px;font-weight:500;color:var(--aqua)}
+.acts a:hover,.acts button:hover{text-decoration:underline;text-underline-offset:4px}
+
+.news{position:sticky;top:88px;padding-left:clamp(22px,2.6vw,36px);border-left:1px solid var(--line)}
+.news ul{list-style:none;margin-top:14px}
+.news li{padding:15px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--foam-soft)}
+.news li:first-child{border-top:0}
+.news time{display:block;margin-bottom:2px;font-size:14.5px;font-weight:600;color:#ffb199}
+
+.foot{margin-top:auto;padding-top:clamp(64px,9vw,110px)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding-top:22px;padding-bottom:30px;border-top:1px solid var(--line);font-size:14.5px;color:var(--foam-soft)}
+
+@media (max-width:999px){
+  :root{--craft:96px}
+  .intro{gap:36px}
+  .cols{grid-template-columns:minmax(0,1fr) 216px;gap:30px}
+  .pubs li{grid-template-columns:150px minmax(0,1fr);gap:20px}
+  .news{padding-left:22px}
+}
+@media (max-width:720px){
+  .intro{grid-template-columns:1fr}
+  :root{--photo:200px;--craft:92px}
+  .photo{order:-1}
+  .role{font-size:17px}
+  .sky{padding-top:96px}
+  .craft{right:9%}
+  .cols{grid-template-columns:1fr}
+  .news{position:static;padding:34px 0 0;border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:600px){
+  .nav ul li:first-child{display:none}
+  .pubs li{grid-template-columns:1fr;gap:16px}
+  .thumb{max-width:300px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#publications">Skip to publications</a>
+
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="#top">Zixuan Liu</a>
+    <ul>
+      <li><a href="#top">About</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#news">News</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════ PAGE ONE · ABOVE THE SURFACE ═══════════ -->
+<header class="sky" id="top">
+  <div class="wrap intro">
+    <div>
+      <h1>Zixuan <em>Liu</em></h1>
+      <p class="role">Research Associate @ <span class="nb">Nanyang Technological University</span></p>
+      <div class="bio">
+        <p>I am Zixuan Liu (刘子旋), a <strong>Research Associate</strong> at <strong>Nanyang Technological University (NTU)</strong>. My research focuses on <strong>uncrewed aerial–aquatic vehicles</strong> and morphable <span class="nb">multi-modal</span> robots.</p>
+        <p>Before joining NTU in December 2025, I was a research assistant at Tsinghua University (Shenzhen), and previously worked on UAV systems and multi-agent control at Guangming Laboratory and Peng Cheng Laboratory. I received my <strong>M.Eng.</strong> in Control Science and Engineering and my <strong>B.Eng.</strong> from the <strong>University of Electronic Science and Technology of China (UESTC)</strong>.</p>
+      </div>
+      <p class="links">
+        <!-- Add when ready: <a href="mailto:YOUR_EMAIL">Email</a>  ·  <a href="assets/cv.pdf" target="_blank">CV</a>  ·  <a href="https://github.com/USERNAME" target="_blank" rel="noopener">GitHub</a> -->
+        <a href="https://scholar.google.com/citations?user=CNI5s54AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://orcid.org/0009-0008-1219-3985" target="_blank" rel="noopener">ORCID</a>
+      </p>
+    </div>
+    <img class="photo" src="assets/photo.jpg" width="900" height="900" alt="Portrait of Zixuan Liu">
+  </div>
+  <div class="surface" aria-hidden="true"><div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div></div>
+</header>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <div class="craft" id="craft">
+    <div class="tone dry"><svg viewBox="0 0 240 104" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse class="rotor" cx="46" cy="22" rx="40" ry="4.5"/><ellipse class="rotor" cx="194" cy="22" rx="40" ry="4.5"/><path d="M46 22v14M194 22v14"/><rect x="38" y="36" width="16" height="11" rx="3"/><rect x="186" y="36" width="16" height="11" rx="3"/><path d="M54 42h38M186 42h-38"/><path d="M92 34c0-7 5-11 12-11h32c7 0 12 4 12 11v16c0 7-5 12-12 12h-32c-7 0-12-5-12-12z"/><circle cx="120" cy="43" r="7"/><circle cx="120" cy="43" r="2" fill="currentColor"/><path d="M102 62l-9 20M138 62l9 20M82 82h26M132 82h26"/></svg></div>
+    <div class="tone wet"><svg viewBox="0 0 240 104" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse class="rotor" cx="46" cy="22" rx="40" ry="4.5"/><ellipse class="rotor" cx="194" cy="22" rx="40" ry="4.5"/><path d="M46 22v14M194 22v14"/><rect x="38" y="36" width="16" height="11" rx="3"/><rect x="186" y="36" width="16" height="11" rx="3"/><path d="M54 42h38M186 42h-38"/><path d="M92 34c0-7 5-11 12-11h32c7 0 12 4 12 11v16c0 7-5 12-12 12h-32c-7 0-12-5-12-12z"/><circle cx="120" cy="43" r="7"/><circle cx="120" cy="43" r="2" fill="currentColor"/><path d="M102 62l-9 20M138 62l9 20M82 82h26M132 82h26"/></svg></div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE TWO · BELOW THE SURFACE ═══════════ -->
+<main class="sea">
+  <div class="wrap cols">
+
+    <section id="publications" aria-labelledby="pub-h">
+      <h2 id="pub-h">Publications</h2>
+      <p class="note"><sup>†</sup> co-first author &nbsp;·&nbsp; <sup>*</sup> corresponding author</p>
+
+      <!-- Newest first. To add a paper: copy one <li>…</li> block and edit it.
+           Put the PDF in assets/papers/ and a figure (about 400–640px wide) in assets/. -->
+      <ol class="pubs">
+        <li>
+          <a class="thumb" href="assets/papers/Liu2027_OceanEngineering.pdf" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/pub-oe2027.jpg" width="383" height="287" alt="" loading="lazy"></a>
+          <div>
+            <h3><a href="https://doi.org/10.1016/j.oceaneng.2026.129728" target="_blank" rel="noopener">Adaptive neural tilt–allocation control of underactuated morphable UAAVs for wave-disturbed transitions</a></h3>
+            <p class="au"><b>Zixuan Liu</b><sup>†</sup>, Dongyue Huang<sup>*†</sup>, Lihua Xie</p>
+            <p class="ve"><i>Ocean Engineering</i>, vol. 376, 2027</p>
+            <p class="acts"><a href="assets/papers/Liu2027_OceanEngineering.pdf" target="_blank">PDF</a><a href="https://doi.org/10.1016/j.oceaneng.2026.129728" target="_blank" rel="noopener">DOI</a><button type="button" data-bib="bib-oe2027">BibTeX</button></p>
+          </div>
+        </li>
+
+        <li>
+          <a class="thumb" href="assets/papers/Huang2024_ICCA.pdf" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/pub-icca2024.jpg" width="405" height="304" alt="" loading="lazy"></a>
+          <div>
+            <h3><a href="https://doi.org/10.1109/ICCA62789.2024.10591869" target="_blank" rel="noopener">First Principle Modeling of a Morphable Unmanned Aerial-Aquatic Vehicle: Mirs-Alioth</a></h3>
+            <p class="au">Dongyue Huang<sup>*</sup>, Minghao Dou, Xuchen Liu, Ruixin Yan, Songqun Gao, <b>Zixuan Liu</b>, Biao Wang, Lihua Dou, Ben M. Chen</p>
+            <p class="ve"><i>IEEE International Conference on Control &amp; Automation (ICCA)</i>, 2024</p>
+            <p class="acts"><a href="assets/papers/Huang2024_ICCA.pdf" target="_blank">PDF</a><a href="https://doi.org/10.1109/ICCA62789.2024.10591869" target="_blank" rel="noopener">DOI</a><button type="button" data-bib="bib-icca2024">BibTeX</button></p>
+          </div>
+        </li>
+
+        <li>
+          <a class="thumb" href="assets/papers/Liu2023_CCC.pdf" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/pub-ccc2023.jpg" width="640" height="480" alt="" loading="lazy"></a>
+          <div>
+            <h3><a href="https://doi.org/10.23919/CCC58697.2023.10240791" target="_blank" rel="noopener">Adaptive Robust Control of the UAV-USV Heterogeneous System with Unknown Fractional-Order Dynamics under Multiple Disturbances</a></h3>
+            <p class="au"><b>Zixuan Liu</b>, Dongyue Huang, Shengquan Li, Weidong Zhang, Haibo Lu</p>
+            <p class="ve"><i>Chinese Control Conference (CCC)</i>, 2023</p>
+            <p class="acts"><a href="assets/papers/Liu2023_CCC.pdf" target="_blank">PDF</a><a href="https://doi.org/10.23919/CCC58697.2023.10240791" target="_blank" rel="noopener">DOI</a><button type="button" data-bib="bib-ccc2023">BibTeX</button></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="news" id="news" aria-labelledby="news-h">
+      <h2 id="news-h">News</h2>
+      <!-- Newest first. Copy one <li>…</li> to add an entry. -->
+      <ul>
+        <li><time datetime="2026-11">Nov 2026</time>Our paper on adaptive neural tilt–allocation control was accepted by <i>Ocean Engineering</i>.</li>
+        <li><time datetime="2025-12">Dec 2025</time>Joined Nanyang Technological University as a Research Associate.</li>
+        <li><time datetime="2024-06">Jun 2024</time>Our Mirs-Alioth modeling paper was published at IEEE ICCA 2024.</li>
+        <li><time datetime="2023-07">Jul 2023</time>Our UAV–USV control paper was published at CCC 2023.</li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <footer class="foot"><div class="wrap"><span>© 2026 Zixuan Liu</span><span>Last updated December 2026</span></div></footer>
+</main>
+
+<!-- ═══════════ BibTeX (copied by the BibTeX buttons) ═══════════ -->
+<script type="text/plain" id="bib-oe2027">
+@article{liu2027adaptive,
+  title   = {Adaptive neural tilt--allocation control of underactuated morphable {UAAVs} for wave-disturbed transitions},
+  author  = {Liu, Zixuan and Huang, Dongyue and Xie, Lihua},
+  journal = {Ocean Engineering},
+  volume  = {376},
+  pages   = {129728},
+  year    = {2027},
+  doi     = {10.1016/j.oceaneng.2026.129728}
+}
+</script>
+<script type="text/plain" id="bib-icca2024">
+@inproceedings{huang2024first,
+  title     = {First Principle Modeling of a Morphable Unmanned Aerial-Aquatic Vehicle: {Mirs-Alioth}},
+  author    = {Huang, Dongyue and Dou, Minghao and Liu, Xuchen and Yan, Ruixin and Gao, Songqun and Liu, Zixuan and Wang, Biao and Dou, Lihua and Chen, Ben M.},
+  booktitle = {2024 IEEE 18th International Conference on Control \& Automation (ICCA)},
+  pages     = {540--545},
+  year      = {2024},
+  doi       = {10.1109/ICCA62789.2024.10591869}
+}
+</script>
+<script type="text/plain" id="bib-ccc2023">
+@inproceedings{liu2023adaptive,
+  title     = {Adaptive Robust Control of the {UAV-USV} Heterogeneous System with Unknown Fractional-Order Dynamics under Multiple Disturbances},
+  author    = {Liu, Zixuan and Huang, Dongyue and Li, Shengquan and Zhang, Weidong and Lu, Haibo},
+  booktitle = {2023 42nd Chinese Control Conference (CCC)},
+  pages     = {5872--5877},
+  year      = {2023},
+  doi       = {10.23919/CCC58697.2023.10240791}
+}
+</script>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),dock=document.getElementById('dock'),craft=document.getElementById('craft'),
+      TRAVEL=140,   // px the vehicle sinks in total: it ends about as far below the surface as it started above
+      CLEARANCE=44, // px between the vehicle's feet and the mean water level before it starts to sink
+      still=matchMedia('(prefers-reduced-motion: reduce)').matches,ticking=false;
+
+  function update(){
+    ticking=false;
+    var y=dock.getBoundingClientRect().top,vh=innerHeight;
+    nav.classList.toggle('under',y<34);                       // navigation turns light once it is over water
+    if(still)return;
+    var p=Math.min(1,Math.max(0,(vh-y)/Math.max(260,vh*.42))), // 0 → 1 as the surface rises into view
+        dive=p*p*(3-2*p)*TRAVEL;
+    craft.style.setProperty('--dive',dive.toFixed(1)+'px');
+    craft.style.setProperty('--tilt',(Math.sin(p*Math.PI)*7).toFixed(2)+'deg');
+    craft.style.setProperty('--sub',Math.min(craft.offsetHeight+20,Math.max(0,dive-CLEARANCE)).toFixed(1)+'px'); // submerged part is drawn light
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+  addEventListener('resize',update);update();
+
+  // BibTeX copy buttons
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-bib]');if(!b)return;
+    var src=document.getElementById(b.dataset.bib);if(!src)return;
+    var text=src.textContent.trim();
+    function done(ok){b.textContent=ok?'Copied ✓':'Copy failed';setTimeout(function(){b.textContent='BibTeX'},1600)}
+    function legacy(){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();done(ok)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true)},legacy)}else{legacy()}
+  });
+})();
+</script>
+</body>
+</html>
